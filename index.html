@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The 1850 Breach — Dr. Harlow's Office</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@700;800&family=Reenie+Beanie&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@700;800&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root {
     --walnut: #2b1a0e;
@@ -111,6 +111,8 @@
     color: #fff6e6;
     border: 2px solid var(--gold);
     cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 6px;
   }
   .btn.secondary { background: var(--teal); border-color: var(--copper); }
 
@@ -142,58 +144,33 @@
     width: 3px; height: 14px; background: var(--crimson); transform: translateX(-50%);
   }
 
-  /* Authentic Printable 1850s Artifacts */
   .dossier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
   .dossier-card { background: #fbf3df; border: 2px solid var(--copper); padding: 14px; font-size: 14px; }
 
-  .doc {
-    position: relative;
-    background: #f5e7c9;
-    color: #1f140c;
-    border: 2px solid #8a643c;
-    padding: 28px 32px;
+  /* Printable Authentic Artifact Pages */
+  .artifact-sheet {
+    background: #fcf6e8;
+    border: 2px solid var(--copper);
+    padding: 16px;
     margin: 22px 0;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    text-align: center;
     page-break-inside: avoid;
   }
-  .doc-tag {
-    position: absolute; top: 10px; right: 12px;
-    font-family: "Special Elite", monospace; font-size: 10px;
-    background: var(--teal); color: #fff; padding: 3px 8px; letter-spacing: 1px;
+  .artifact-sheet img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 8px auto 0;
+    border: 1px solid #8c6b2f;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
   }
-  .doc-tag.rh { background: var(--crimson); }
-  .wax-seal {
-    width: 78px; height: 78px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #a82020, #5e0d0d 72%, #3a0606);
-    color: #f6e1c1; display: flex; align-items: center; justify-content: center;
-    font-family: "Cinzel Decorative", serif; font-size: 13px; text-align: center;
-    border: 3px solid #420808;
-    box-shadow: inset -6px -4px 10px rgba(0,0,0,0.45), 3px 4px 10px rgba(0,0,0,0.4);
-    float: right; margin: 0 0 10px 16px; line-height: 1.1;
-  }
-  .telegraph-doc {
-    background: #efe2b8; border: 3px double #333;
+  .artifact-caption {
     font-family: "Special Elite", monospace;
+    font-size: 12px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
-  .news-doc {
-    background: #ece7dc; border-top: 5px double #222; border-bottom: 5px double #222;
-    font-family: Georgia, serif;
-  }
-  .news-cols { column-count: 2; column-gap: 24px; font-size: 13.5px; line-height: 1.5; }
-  .handwriting {
-    font-family: "Reenie Beanie", cursive;
-    font-size: 26px; line-height: 1.25; color: #2b1d12;
-  }
-  .ink-blot {
-    display: inline-block; width: 42px; height: 18px;
-    background: #1a120d; border-radius: 45% 55% 40% 60%;
-    vertical-align: middle; margin: 0 4px; opacity: 0.9;
-  }
-  .dag-frame {
-    background: #2b1e14; padding: 14px; border: 6px double #b58d3d;
-    max-width: 560px; margin: 14px auto; text-align: center; color: #e9d9b4;
-  }
-  .dag-frame img { width: 100%; display: block; border: 2px solid #8c6b2f; }
 
   table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; background: #fcf6e8; }
   th, td { border: 1px solid #9c7a4e; padding: 7px 9px; text-align: left; }
@@ -204,7 +181,18 @@
     body { background: #fff !important; color: #000 !important; }
     .container { max-width: 100%; margin: 0; padding: 0; }
     .card { box-shadow: none; border: none; padding: 0; background: #fff; }
-    .doc { box-shadow: none; page-break-after: always; margin: 0 0 18px; border: 2px solid #333; }
+    .artifact-sheet {
+      border: none;
+      margin: 0;
+      padding: 0;
+      page-break-after: always;
+    }
+    .artifact-sheet img {
+      max-height: 92vh;
+      width: auto;
+      box-shadow: none;
+      border: none;
+    }
   }
 </style>
 </head>
@@ -237,6 +225,10 @@
 
       <h3>Submit Your Final Accusation (Case Terminal)</h3>
       <div class="form-grid">
+        <div>
+          <label for="teamInput">Team Name</label>
+          <input type="text" id="teamInput" placeholder="e.g., Cavendish Detectives" />
+        </div>
         <div>
           <label for="periodSel">Your Class Period</label>
           <select id="periodSel" onchange="updatePeriodDispatch()">
@@ -338,15 +330,35 @@
     </div>
   </section>
 
-  <!-- TAB 4: TEACHER PORTAL & AUTHENTIC PRINTABLES -->
+  <!-- TAB 4: TEACHER PORTAL, STUDENT SCORES & 7 AUTHENTIC PRINTABLE ARTIFACTS -->
   <section id="teacher" class="panel">
     <div class="card">
-      <div class="kicker no-print">Teacher Command Center &bull; Authentic 1850s Printables</div>
-      <h2 class="no-print">5-Period Answer Key &amp; Printable 7-Artifact Packet</h2>
-      <button class="btn secondary no-print" onclick="window.print()">Print All 7 Authentic Artifacts &amp; Key</button>
+      <div class="kicker no-print">Teacher Command Center &bull; Scores &amp; Authentic 1850s Printables</div>
+      <h2 class="no-print">Student Scores, 5-Period Answer Key &amp; 7-Artifact Packet</h2>
 
-      <div class="no-print">
-        <h3 style="margin-top:18px;">5-Period Culprit Answer Key (Same 7 Artifacts Every Class!)</h3>
+      <div class="no-print" style="margin-bottom:16px;">
+        <button class="btn secondary" onclick="window.print()">Print All 7 Authentic Artifacts</button>
+        <button class="btn secondary" onclick="exportScoresCSV()">Export Scores (CSV)</button>
+        <button class="btn" onclick="clearLocalScores()">Clear Local Scores</button>
+      </div>
+
+      <!-- STUDENT SCORES TRACKER -->
+      <div class="no-print" style="margin-bottom:24px;">
+        <h3>Live Student Score &amp; Progress Tracker</h3>
+        <p style="font-size:13.5px; margin-top:0;">Every Case Terminal submission saves automatically right here (and syncs to your Google Sheet once you paste your Web App URL into <code>GOOGLE_SHEET_URL</code> in the script below).</p>
+        <table id="scoresTable">
+          <thead>
+            <tr><th>Timestamp</th><th>Period</th><th>Team Name</th><th>Score (/3)</th><th>Status</th><th>Time Left</th></tr>
+          </thead>
+          <tbody id="scoresBody">
+            <tr><td colspan="6" style="text-align:center; font-style:italic;">No team submissions recorded yet in this browser.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5-PERIOD ANSWER KEY -->
+      <div class="no-print" style="margin-bottom:24px;">
+        <h3>5-Period Culprit Answer Key (Same 7 Artifacts Every Class!)</h3>
         <table>
           <thead>
             <tr><th>Period</th><th>Actual Culprit</th><th>Leak Method</th><th>Key Year</th><th>Key Code</th></tr>
@@ -361,87 +373,40 @@
         </table>
       </div>
 
-      <!-- ARTIFACT 1: DR. HARLOW'S SEALED LETTER -->
-      <div class="doc">
-        <span class="doc-tag">ARTIFACT 1 • CLUE</span>
-        <div class="wax-seal">J.M.H.<br>1850</div>
-        <p style="font-style:italic; margin-top:0;">Cavendish, Vermont — November 14, 1850</p>
-        <p><strong>My Dear Dr. Sizer,</strong></p>
-        <p>I must ask that you hold strictly confidential the notes and measurements regarding Mr. Phineas P. Gage’s iron-rod injury of <strong>September 13, 1848</strong>. Until my full medical paper is published in proper order, no word of this case may reach the <em>Boston Medical Ledger</em>.</p>
-        <p>I have sealed this packet with my personal crimson wax. Should the seal appear smudged on the right edge, know that the envelope has been opened and re-pressed without my leave.</p>
-        <p style="margin-bottom:0;">Your obedient servant,<br><strong>John Martyn Harlow, M.D.</strong></p>
+      <!-- ALL 7 AUTHENTIC PRINTABLE ARTIFACT IMAGES -->
+      <div class="artifact-sheet">
+        <div class="artifact-caption">Artifact 1 &bull; Clue — Dr. Harlow’s Sealed Letter (Crimson Wax Seal)</div>
+        <img src="artifact-1-letter.jpg" alt="Artifact 1: Dr. Harlow's Sealed Letter" />
       </div>
 
-      <!-- ARTIFACT 2: INTERCEPTED TELEGRAPH SLIP -->
-      <div class="doc telegraph-doc">
-        <span class="doc-tag">ARTIFACT 2 • CLUE</span>
-        <h3 style="text-align:center; font-family:'Special Elite',monospace; color:#111; border-bottom:2px solid #111; padding-bottom:6px;">MAGNETIC TELEGRAPH COMPANY — BOSTON OFFICE</h3>
-        <p><strong>DISPATCH NO.:</strong> 419-B &nbsp;&nbsp;|&nbsp;&nbsp; <strong>DATE:</strong> NOV 18, 1850 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>TIME SENT:</strong> 11:42 PM</p>
-        <p><strong>TO:</strong> DR. N. SIZER — PHRENOLOGICAL CABINET, NEW YORK</p>
-        <p style="border:1px dashed #333; padding:12px; background:#f7f1d9;">
-          “FULL MEASUREMENTS OF GAGE IRON ROD SECURED. STOP. HARLOW CASE NOTES READY FOR MORNING EDITION OF LEDGER. STOP. LEAVE PAYMENT AT STATE STREET PRINT SHOP BEFORE SHERIFF RETURNS. STOP.”
-        </p>
-        <p style="font-size:12px; margin-bottom:0;"><em>OPERATOR NOTE:</em> Sent after closing lockup using the night wire key. Check your Period Shift Log to see who held access after 11:30 PM.</p>
+      <div class="artifact-sheet">
+        <div class="artifact-caption">Artifact 2 &bull; Clue — Stamped 1850 Boston Telegraph Slip (11:42 PM)</div>
+        <img src="artifact-2-telegraph.jpg" alt="Artifact 2: Intercepted Telegraph Slip" />
       </div>
 
-      <!-- ARTIFACT 3: BOSTON MEDICAL LEDGER CLIPPING (RED HERRING) -->
-      <div class="doc news-doc">
-        <span class="doc-tag rh">ARTIFACT 3 • RED HERRING</span>
-        <h2 style="text-align:center; font-family:'Playfair Display',serif; color:#111; border-bottom:3px solid #111; margin-bottom:8px;">The Boston Medical Ledger</h2>
-        <p style="text-align:center; font-size:12px; margin-top:0;"><em>TUESDAY, NOVEMBER 19, 1850 &bull; PRICE: TWO CENTS</em></p>
-        <h3 style="color:#111; text-align:center; font-size:17px;">RUMOR: HARVARD TO PURCHASE FAMOUS IRON-ROD SKULL!</h3>
-        <div class="news-cols">
-          <p><strong>BOSTON —</strong> Gossip swept Tremont Street this week claiming that medical students offered a small fortune for the remarkable skull of the Cavendish railroad foreman who survived an iron rod blast in 1848.</p>
-          <p>While Mr. Gage remains very much alive and walking about town, street rumors claim a crate was hauled toward the docks at dawn. <em>(Editor’s note: No evidence confirms any sale or theft of museum property.)</em></p>
-        </div>
+      <div class="artifact-sheet">
+        <div class="artifact-caption">Artifact 3 &bull; Red Herring — Boston Medical Ledger Newspaper Clipping</div>
+        <img src="artifact-3-ledger.jpg" alt="Artifact 3: Boston Medical Ledger Clipping" />
       </div>
 
-      <!-- ARTIFACT 4: ANNOTATED 1850 MAP OF BOSTON -->
-      <div class="doc">
-        <span class="doc-tag">ARTIFACT 4 • CLUE</span>
-        <h3 style="margin-top:0;">Sketch Map of Central Boston (November 1850)</h3>
-        <svg viewBox="0 0 600 220" style="width:100%; border:2px solid #6e4f2e; background:#efe0bc;">
-          <path d="M0,60 L600,60 M0,145 L600,145 M140,0 L140,220 M310,0 L310,220 M470,0 L470,220" stroke="#a68960" stroke-width="8" fill="none"/>
-          <text x="16" y="52" font-family="Special Elite" font-size="11" fill="#4a331d">Tremont Street</text>
-          <text x="16" y="137" font-family="Special Elite" font-size="11" fill="#4a331d">State Street</text>
-          <circle cx="140" cy="60" r="22" fill="none" stroke="#8b1e1e" stroke-width="3" stroke-dasharray="5,3"/>
-          <text x="85" y="100" font-family="IM Fell English" font-size="12" fill="#8b1e1e" font-weight="bold">1. Dr. Harlow’s Office</text>
-          <circle cx="310" cy="145" r="22" fill="none" stroke="#8b1e1e" stroke-width="3" stroke-dasharray="5,3"/>
-          <text x="250" y="185" font-family="IM Fell English" font-size="12" fill="#8b1e1e" font-weight="bold">2. Telegraph House</text>
-          <circle cx="470" cy="145" r="22" fill="none" stroke="#8b1e1e" stroke-width="3" stroke-dasharray="5,3"/>
-          <text x="415" y="185" font-family="IM Fell English" font-size="12" fill="#8b1e1e" font-weight="bold">3. Ledger Print Shop</text>
-          <path d="M162,60 L292,130 M332,145 L448,145" stroke="#8b1e1e" stroke-width="2.5" marker-end="url(#arrow)" fill="none"/>
-          <text x="345" y="42" font-family="Reenie Beanie" font-size="22" fill="#6b1111">“Meet after 11:30 — bring the key!”</text>
-        </svg>
+      <div class="artifact-sheet">
+        <div class="artifact-caption">Artifact 4 &bull; Clue — Annotated 1850 Map of Central Boston</div>
+        <img src="artifact-4-map.jpg" alt="Artifact 4: Annotated 1850 Map of Boston" />
       </div>
 
-      <!-- ARTIFACT 5: HANDWRITTEN LETTER WITH ILLEGIBLE SIGNATURE -->
-      <div class="doc" style="background:#f3e2be;">
-        <span class="doc-tag">ARTIFACT 5 • CLUE</span>
-        <div class="handwriting">
-          <p style="margin-top:0;">Friend —</p>
-          <p>Do not send the iron rod measurements by daylight. Wait until the clock strikes 11:30 and the street lamps dim. If the Sheriff returns early, blame the strangers who appeared in the alley outside Dr. Harlow’s door.</p>
-          <p>Burn this slip once the Ledger proof is dry.</p>
-          <p style="margin-bottom:0;">— <span class="ink-blot"></span><span class="ink-blot" style="width:28px;"></span> <em>(signature smeared in dark ink)</em></p>
-        </div>
+      <div class="artifact-sheet">
+        <div class="artifact-caption">Artifact 5 &bull; Clue — Handwritten, Ink-Blotted Secret Note</div>
+        <img src="artifact-5-note.jpg" alt="Artifact 5: Ink-Blotted Secret Note" />
       </div>
 
-      <!-- ARTIFACT 6: DAGUERREOTYPE PHOTOGRAPH -->
-      <div class="doc">
-        <span class="doc-tag">ARTIFACT 6 • CLUE</span>
-        <div class="dag-frame">
-          <img src="artifact-6-daguerreotype.jpg" alt="1850s Daguerreotype of Dr. Harlow's Desk at 11:30 PM" />
-          <p style="font-size:12px; margin:8px 0 0; font-style:italic;">Plate No. 14 — Dr. Harlow’s Office Desk, November 18, 1850. Note the wall clock reading <strong>11:30 PM</strong>.</p>
-        </div>
+      <div class="artifact-sheet">
+        <div class="artifact-caption">Artifact 6 &bull; Clue — 1850s Daguerreotype Photograph (Clock at 11:30 PM)</div>
+        <img src="artifact-6-daguerreotype.jpg" alt="Artifact 6: 1850s Daguerreotype Photograph" />
       </div>
 
-      <!-- ARTIFACT 7: CONSTABLE'S WARRANT & FOREMAN'S NOTE -->
-      <div class="doc" style="border:3px double #1f140c;">
-        <span class="doc-tag rh">ARTIFACT 7 • DEADLINE</span>
-        <h3 style="text-align:center; color:#1f140c; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px;">Commonwealth of Massachusetts — Notice of Warrant</h3>
-        <p style="text-align:center; font-family:'Special Elite',monospace; font-size:12px; margin-top:0;">SUFFOLK COUNTY &bull; CITY OF BOSTON &bull; NOVEMBER 1850</p>
-        <p><strong>TO ALL CONSTABLES &amp; CITIZENS:</strong> A breach of Dr. J. M. Harlow’s medical records has occurred on Tremont Street. The Sheriff shall return within <strong>forty-five (45) minutes</strong> to place the accused strangers under arrest unless the true culprit, leak method, and key crisis year (<strong>1850</strong>) are formally proven.</p>
-        <p style="border-top:1px dashed #6e4f2e; padding-top:10px; font-style:italic; margin-bottom:0;"><strong>Foreman’s Note (Cavendish, VT):</strong> “For the record, Phineas’s blasting accident was <strong>September 13, 1848</strong>—not this year. Any document claiming the rod flew in 1850 is a rumor or a fake.”</p>
+      <div class="artifact-sheet">
+        <div class="artifact-caption">Artifact 7 &bull; Deadline — Official Constable’s Warrant &amp; Foreman’s Note</div>
+        <img src="artifact-7-warrant.jpg" alt="Artifact 7: Constable's Warrant and Foreman's Note" />
       </div>
 
     </div>
@@ -450,6 +415,9 @@
 </main>
 
 <script>
+  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES BELOW TO SYNC ALL SCORES TO GOOGLE SHEETS:
+  const GOOGLE_SHEET_URL = "";
+
   const ANSWERS = {
     "1": { culprit: "clerk", method: "wire", year: "1850", hint: "Period 1 Shift Log: Only Arthur Vance was still inside the Telegraph House after 11:30 PM." },
     "2": { culprit: "rival", method: "wax", year: "1850", hint: "Period 2 Shift Log: Dr. Silas Thorne asked to borrow sealing wax right before the office closed." },
@@ -463,6 +431,7 @@
     document.getElementById(id).classList.add("active");
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
+    if (id === "teacher") renderScores();
   }
 
   function updatePeriodDispatch() {
@@ -472,7 +441,62 @@
   }
   updatePeriodDispatch();
 
+  function getSavedScores() {
+    try { return JSON.parse(localStorage.getItem("breach1850_scores") || "[]"); }
+    catch { return []; }
+  }
+
+  function saveScore(entry) {
+    const rows = getSavedScores();
+    rows.unshift(entry);
+    localStorage.setItem("breach1850_scores", JSON.stringify(rows));
+    renderScores();
+
+    if (GOOGLE_SHEET_URL) {
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry)
+      }).catch(() => {});
+    }
+  }
+
+  function renderScores() {
+    const rows = getSavedScores();
+    const tbody = document.getElementById("scoresBody");
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; font-style:italic;">No team submissions recorded yet in this browser.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r =>
+      "<tr><td>" + r.timestamp + "</td><td>Period " + r.period + "</td><td>" + r.team +
+      "</td><td>" + r.score + "/3</td><td>" + r.status + "</td><td>" + r.timeLeft + "</td></tr>"
+    ).join("");
+  }
+
+  function exportScoresCSV() {
+    const rows = getSavedScores();
+    if (!rows.length) { alert("No scores to export yet!"); return; }
+    const header = "Timestamp,Period,Team,Score,Status,TimeLeft\n";
+    const csv = header + rows.map(r =>
+      [r.timestamp, r.period, r.team, r.score + "/3", r.status, r.timeLeft].map(v => '"' + String(v).replace(/"/g,'""') + '"').join(",")
+    ).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "1850-breach-scores.csv";
+    a.click();
+  }
+
+  function clearLocalScores() {
+    if (confirm("Clear all locally saved team scores on this browser?")) {
+      localStorage.removeItem("breach1850_scores");
+      renderScores();
+    }
+  }
+
   function checkAccusation() {
+    const team = document.getElementById("teamInput").value.trim() || "Unnamed Team";
     const p = document.getElementById("periodSel").value;
     const c = document.getElementById("culpritSel").value;
     const m = document.getElementById("methodSel").value;
@@ -485,6 +509,16 @@
     if (c === target.culprit) score++;
     if (m === target.method) score++;
     if (y === target.year) score++;
+
+    const status = score === 3 ? "EXONERATED" : "In Progress";
+    saveScore({
+      timestamp: new Date().toLocaleString(),
+      period: p,
+      team: team,
+      score: score,
+      status: status,
+      timeLeft: document.getElementById("timer").textContent
+    });
 
     if (score === 3) {
       fb.className = "feedback ok";
@@ -520,6 +554,8 @@
     const s = String(secs % 60).padStart(2, "0");
     document.getElementById("timer").textContent = m + ":" + s;
   }, 1000);
+
+  renderScores();
 </script>
 </body>
 </html>
