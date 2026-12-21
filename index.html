@@ -23,7 +23,8 @@
   body {
     margin: 0;
     font-family: "IM Fell English", Georgia, serif;
-    background: linear-gradient(180deg, #0d181e 0%, #1d150e 65%, #2e1d10 100%);
+    background: linear-gradient(rgba(13, 24, 30, 0.78), rgba(29, 21, 14, 0.88)), url("dr-harlows-desk.png") center / cover fixed;
+    background-color: #170e08;
     color: var(--parchment);
     min-height: 100vh;
   }
@@ -72,9 +73,18 @@
     background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-deep) 100%);
     color: var(--ink);
     border: 4px double var(--copper);
-    box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.7);
     padding: 26px 28px;
     margin-bottom: 20px;
+  }
+  .hero-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 3px double var(--copper);
+    border-radius: 4px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.5);
   }
   h1, h2, h3 { font-family: "Cinzel Decorative", serif; color: var(--teal); margin-top: 0; }
   .kicker {
@@ -150,7 +160,7 @@
   th { background: var(--teal); color: #fff; font-family: "Special Elite", monospace; font-size: 11px; }
 
   @media print {
-    header, .no-print { display: none !important; }
+    header, .no-print, .hero-img { display: none !important; }
     body { background: #fff; color: #000; }
     .card { box-shadow: none; border: 2px solid #000; }
   }
@@ -174,6 +184,7 @@
   <!-- TAB 1: THE QUEST (HEART OF THE SITE) -->
   <section id="quest" class="panel active">
     <div class="card">
+      <img src="dr-harlows-desk.png" alt="Dr. Harlow's 1850s Desk" class="hero-img" />
       <div class="kicker">Boston, November 1850 &bull; Time-Traveler Emergency Dispatch</div>
       <h1>Clear Your Names Before the Sheriff Arrives</h1>
       <p><strong>What happened:</strong> A sudden portal in your classroom dropped your team straight into <strong>Dr. Harlow’s 1850s office</strong>. Minutes ago, confidential notes about <strong>Phineas P. Gage</strong> were leaked to <strong>Dr. Sizer</strong> and the <em>Boston Medical Ledger</em>—and the Sheriff is heading back to town to arrest <em>your</em> group. Worse, your teacher is about to notice you’re missing!</p>
