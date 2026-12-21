@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 1850 Breach — Dr. Harlow's Case Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@700;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --walnut: #2b1a0e;
+    --walnut-dark: #170e08;
+    --teal: #153438;
+    --teal-soft: #e1eae8;
+    --copper: #b87344;
+    --gold: #d4b064;
+    --parchment: #f4e6ca;
+    --parchment-deep: #e2cca0;
+    --crimson: #7d1a1a;
+    --ink: #1f140c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "IM Fell English", Georgia, serif;
+    background: linear-gradient(180deg, #0d181e 0%, #1d150e 65%, #2e1d10 100%);
+    color: var(--parchment);
+    min-height: 100vh;
+  }
+  header {
+    background: rgba(16, 11, 7, 0.96);
+    border-bottom: 3px double var(--gold);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand { font-family: "Cinzel Decorative", serif; color: var(--gold); font-size: 16px; }
+  .timer-pill {
+    font-family: "Special Elite", monospace;
+    background: var(--crimson);
+    color: #fff6e6;
+    padding: 6px 12px;
+    border: 1px solid var(--gold);
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-btn {
+    font-family: "Playfair Display", serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    background: #241911;
+    color: var(--parchment);
+    border: 1px solid var(--copper);
+    cursor: pointer;
+  }
+  .nav-btn.active, .nav-btn:hover { background: var(--gold); color: var(--walnut-dark); }
+  .nav-btn.locked { opacity: 0.6; }
+
+  .container { max-width: 980px; margin: 22px auto 48px; padding: 0 16px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-deep) 100%);
+    color: var(--ink);
+    border: 4px double var(--copper);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+    padding: 26px 28px;
+    margin-bottom: 20px;
+  }
+  h1, h2, h3 { font-family: "Cinzel Decorative", serif; color: var(--teal); margin-top: 0; }
+  .kicker {
+    font-family: "Special Elite", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--crimson);
+  }
+  .teal-box {
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .btn {
+    font-family: "Playfair Display", serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 12.5px;
+    padding: 10px 18px;
+    background: linear-gradient(180deg, #8b1e1e, #590f0f);
+    color: #fff6e6;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+  }
+  .btn.secondary { background: var(--teal); border-color: var(--copper); }
+
+  /* Case Terminal Grid */
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+  label { display: block; font-family: "Special Elite", monospace; font-size: 12px; margin-bottom: 5px; font-weight: bold; }
+  select, input[type="text"] {
+    width: 100%; padding: 9px 10px;
+    font-family: "IM Fell English", serif; font-size: 15px;
+    border: 2px solid var(--copper); background: #fbf4e4; color: var(--ink);
+  }
+  .feedback {
+    padding: 12px 14px; margin-top: 14px; font-size: 15px; display: none;
+    border: 2px solid var(--copper); background: #fff6df;
+  }
+  .feedback.ok { background: #dff0e2; border-color: #2c6e3d; color: #153b1f; }
+  .feedback.err { background: #f8e2e2; border-color: var(--crimson); color: #540f0f; }
+
+  /* 100-Year Timeline (1825-1925, 10-year increments + vertical dashes) */
+  .timeline {
+    display: grid; grid-template-columns: repeat(11, 1fr);
+    border-top: 4px solid var(--teal);
+    margin: 22px 0 8px; padding-top: 10px;
+    font-family: "Special Elite", monospace; font-size: 11px; text-align: center;
+  }
+  .tick { position: relative; padding-top: 6px; }
+  .tick::before {
+    content: ""; position: absolute; top: -16px; left: 50%;
+    width: 3px; height: 14px; background: var(--crimson); transform: translateX(-50%);
+  }
+
+  /* Artifact Cards (Printable) */
+  .artifact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .artifact {
+    background: #fbf3df; border: 2px dashed var(--copper); padding: 14px;
+    font-size: 13.5px; line-height: 1.45;
+  }
+  .badge {
+    display: inline-block; font-family: "Special Elite", monospace; font-size: 10px;
+    padding: 2px 6px; background: var(--teal); color: #fff; margin-bottom: 6px;
+  }
+  .badge.rh { background: var(--crimson); }
+
+  /* Teacher Table */
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; background: #fcf6e8; }
+  th, td { border: 1px solid #9c7a4e; padding: 7px 9px; text-align: left; }
+  th { background: var(--teal); color: #fff; font-family: "Special Elite", monospace; font-size: 11px; }
+
+  @media print {
+    header, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    .card { box-shadow: none; border: 2px solid #000; }
+  }
+</style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="brand">The 1850 Breach: Dr. Harlow’s Office</div>
+  <nav>
+    <button class="nav-btn active" onclick="showTab('quest', this)">1. The Quest</button>
+    <button class="nav-btn" onclick="showTab('learn', this)">2. Learning &amp; Timeline</button>
+    <button class="nav-btn locked" id="fields-nav" onclick="showTab('fields', this)">🔒 3. Field Assignments</button>
+    <button class="nav-btn" onclick="showTab('teacher', this)">Teacher Portal</button>
+  </nav>
+  <div class="timer-pill">SHERIFF RETURNS: <span id="timer">45:00</span></div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: THE QUEST (HEART OF THE SITE) -->
+  <section id="quest" class="panel active">
+    <div class="card">
+      <div class="kicker">Boston, November 1850 &bull; Time-Traveler Emergency Dispatch</div>
+      <h1>Clear Your Names Before the Sheriff Arrives</h1>
+      <p><strong>What happened:</strong> A sudden portal in your classroom dropped your team straight into <strong>Dr. Harlow’s 1850s office</strong>. Minutes ago, confidential notes about <strong>Phineas P. Gage</strong> were leaked to <strong>Dr. Sizer</strong> and the <em>Boston Medical Ledger</em>—and the Sheriff is heading back to town to arrest <em>your</em> group. Worse, your teacher is about to notice you’re missing!</p>
+
+      <div class="teal-box">
+        <strong>Your Mission:</strong> Open your team’s physical <strong>7-Artifact Envelope</strong>, cross-reference the clues with your <strong>Learning Pages</strong> and the <strong>1825–1925 Timeline</strong>, and submit the <strong>3-Part Case Code</strong> below to earn your <strong>Exoneration Certificate</strong> and the <strong>Key Code</strong> that unlocks the <em>Field Assignments</em>.
+      </div>
+
+      <h3>Submit Your Final Accusation (Case Terminal)</h3>
+      <div class="form-grid">
+        <div>
+          <label for="periodSel">Your Class Period</label>
+          <select id="periodSel" onchange="updatePeriodDispatch()">
+            <option value="1">Period 1</option>
+            <option value="2">Period 2</option>
+            <option value="3">Period 3</option>
+            <option value="4">Period 4</option>
+            <option value="5">Period 5</option>
+          </select>
+        </div>
+        <div>
+          <label for="culpritSel">1. Real Culprit</label>
+          <select id="culpritSel">
+            <option value="">-- Choose Suspect --</option>
+            <option value="clerk">Arthur Vance (Telegraph Clerk)</option>
+            <option value="rival">Dr. Silas Thorne (Rival Phrenologist)</option>
+            <option value="printer">Clara Bennett (Ledger Typesetter)</option>
+            <option value="apprentice">Thomas Hale (Office Apprentice)</option>
+            <option value="courier">Elias Shaw (Stagecoach Courier)</option>
+          </select>
+        </div>
+        <div>
+          <label for="methodSel">2. Leak Method</label>
+          <select id="methodSel">
+            <option value="">-- Choose Method --</option>
+            <option value="wax">Broken &amp; Re-stamped Wax Seal</option>
+            <option value="wire">Midnight Telegraph Dispatch</option>
+            <option value="ledger">Altered Medical Ledger Proof</option>
+          </select>
+        </div>
+        <div>
+          <label for="yearInput">3. Key Timeline Year (1825–1925)</label>
+          <input type="text" id="yearInput" placeholder="e.g. 1848 or 1850" />
+        </div>
+      </div>
+
+      <div class="teal-box" id="periodDispatch" style="font-size:14px;"></div>
+
+      <button class="btn" onclick="checkAccusation()">Lock In Accusation &amp; Verify</button>
+      <div class="feedback" id="questFeedback"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: LEARNING PAGES & 100-YEAR TIMELINE -->
+  <section id="learn" class="panel">
+    <div class="card">
+      <div class="kicker">60-Second Dossiers &bull; Built for 65–75 Minute Class Periods</div>
+      <h2>Learning Pages &amp; 100-Year Timeline</h2>
+      <p>Each blurb takes under 90 seconds to read—highlighted clues connect directly to your 7 envelope artifacts.</p>
+      <div class="artifact-grid">
+        <div class="artifact">
+          <span class="badge">Clue Dossier 1</span>
+          <strong>The 1848 Blast (Cavendish, VT)</strong><br>
+          On September 13, 1848, a 3-foot-7-inch tamping iron blasted through Phineas Gage’s left cheek and skull while laying track for the Rutland &amp; Burlington Railroad.
+        </div>
+        <div class="artifact">
+          <span class="badge">Clue Dossier 2</span>
+          <strong>1850 Forensics (No Fingerprints!)</strong><br>
+          In 1850, police did <em>not</em> match fingerprints—that wasn’t invented until Francis Galton’s work in <strong>1892</strong>. Investigators relied on <strong>wax seals, handwriting, ink, and telegraph timestamps</strong>.
+        </div>
+        <div class="artifact">
+          <span class="badge">Clue Dossier 3</span>
+          <strong>Phrenology &amp; Dr. Sizer</strong><br>
+          In 1850, popular lecturers like Dr. Nelson Sizer argued that skull bumps revealed personality. Dr. Harlow’s real notes threatened to spark a public media frenzy.
+        </div>
+      </div>
+
+      <h3 style="margin-top:22px;">100-Year Timeline (1825–1925 &bull; 10-Year Marks)</h3>
+      <div class="timeline">
+        <div class="tick">1825</div><div class="tick">1835</div><div class="tick">1845</div>
+        <div class="tick">1855</div><div class="tick">1865</div><div class="tick">1875</div>
+        <div class="tick">1885</div><div class="tick">1895</div><div class="tick">1905</div>
+        <div class="tick">1915</div><div class="tick">1925</div>
+      </div>
+      <p style="font-size:13px; color:#5e4226;"><em>Key Anchor Dates:</em> <strong>1848</strong> (Gage’s accident) &bull; <strong>1850</strong> (Boston Leak Crisis) &bull; <strong>1892</strong> (Fingerprinting developed).</p>
+    </div>
+  </section>
+
+  <!-- TAB 3: FIELD ASSIGNMENTS (LOCKED BEHIND KEY CODE) -->
+  <section id="fields" class="panel">
+    <div class="card">
+      <div class="kicker">Bonus Reward Games &bull; Unlocked After Exoneration</div>
+      <h2>Field Assignments</h2>
+      <div id="lockScreen">
+        <p>Finish <strong>The Quest</strong> first to earn your team’s <strong>Exoneration Key Code</strong>—that way everyone collaborates before unlocking the bonus games!</p>
+        <div class="form-grid" style="max-width:420px;">
+          <div>
+            <label for="keyInput">Enter Exoneration Key Code</label>
+            <input type="text" id="keyInput" placeholder="e.g. GAGE-1850" />
+          </div>
+        </div>
+        <button class="btn secondary" onclick="unlockFields()">Unlock Field Assignments</button>
+        <div class="feedback" id="keyFeedback"></div>
+      </div>
+      <div id="unlockedGames" style="display:none;">
+        <div class="teal-box">
+          <strong>🔓 Field Assignments Unlocked!</strong>
+          <p><strong>Act I — The Iron Road Foreman:</strong> Clear boulders on the Rutland &amp; Burlington Railroad while avoiding wandering wildlife &amp; workers.</p>
+          <p><strong>Act II — The Overland Courier (High Points):</strong> Race Phineas’s sealed medical journals from Cavendish &rarr; Boston &rarr; California.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TEACHER PORTAL -->
+  <section id="teacher" class="panel">
+    <div class="card">
+      <div class="kicker">Teacher Command Center &bull; One Envelope Fits All 5 Classes</div>
+      <h2>Quest Answer Key, 7-Artifact Packet &amp; Tracking</h2>
+      <button class="btn secondary no-print" onclick="window.print()">Print 7-Artifact Packet &amp; Key</button>
+
+      <h3 style="margin-top:18px;">5-Period Culprit Answer Key (Same 7 Artifacts Every Class!)</h3>
+      <table>
+        <thead>
+          <tr><th>Period</th><th>Actual Culprit</th><th>Leak Method</th><th>Key Year</th><th>Key Code</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Period 1</td><td>Arthur Vance (Telegraph Clerk)</td><td>Midnight Telegraph Dispatch</td><td>1850</td><td>GAGE-1850</td></tr>
+          <tr><td>Period 2</td><td>Dr. Silas Thorne (Rival Phrenologist)</td><td>Broken &amp; Re-stamped Wax Seal</td><td>1850</td><td>GAGE-1850</td></tr>
+          <tr><td>Period 3</td><td>Clara Bennett (Ledger Typesetter)</td><td>Altered Medical Ledger Proof</td><td>1850</td><td>GAGE-1850</td></tr>
+          <tr><td>Period 4</td><td>Thomas Hale (Office Apprentice)</td><td>Broken &amp; Re-stamped Wax Seal</td><td>1850</td><td>GAGE-1850</td></tr>
+          <tr><td>Period 5</td><td>Elias Shaw (Stagecoach Courier)</td><td>Midnight Telegraph Dispatch</td><td>1850</td><td>GAGE-1850</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">Printable 7-Artifact Envelope Packet</h3>
+      <div class="artifact-grid">
+        <div class="artifact"><span class="badge">Artifact 1 • Clue</span><strong>Dr. Harlow’s Sealed Letter to Dr. Sizer:</strong> Crimson wax seal shows a tiny smudge on the right edge—proving someone re-pressed it.</div>
+        <div class="artifact"><span class="badge">Artifact 2 • Clue</span><strong>Intercepted Telegraph Slip:</strong> Timestamped 11:42 PM in Boston. Matches only the culprit with wire-room access during your period’s shift.</div>
+        <div class="artifact"><span class="badge rh">Artifact 3 • Red Herring</span><strong>Boston Medical Ledger Clipping:</strong> Lists a rumor about Gage’s skull being sold to Harvard—designed to distract teams.</div>
+        <div class="artifact"><span class="badge">Artifact 4 • Clue</span><strong>Annotated 1850 Map of Boston:</strong> Handwritten note &amp; 3 circled stops (Harlow’s Office, Telegraph House, Print Shop).</div>
+        <div class="artifact"><span class="badge">Artifact 5 • Clue</span><strong>Handwritten Letter (Illegible Signature):</strong> Says “Meet before the Sheriff returns; the iron rod measurements are inside.”</div>
+        <div class="artifact"><span class="badge">Artifact 6 • Clue</span><strong>Daguerreotype Photograph:</strong> Shows the office desk—notice the clock reads 11:30 PM, ruling out anyone who left early.</div>
+        <div class="artifact"><span class="badge rh">Artifact 7 • Deadline + Clue</span><strong>Constable’s Warrant &amp; Foreman’s Note:</strong> Confirms the 1848 blast date and warns the Sheriff arrives in 45 minutes.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const ANSWERS = {
+    "1": { culprit: "clerk", method: "wire", year: "1850", hint: "Period 1 Shift Log: Only Arthur Vance was still inside the Telegraph House after 11:30 PM." },
+    "2": { culprit: "rival", method: "wax", year: "1850", hint: "Period 2 Shift Log: Dr. Silas Thorne asked to borrow sealing wax right before the office closed." },
+    "3": { culprit: "printer", method: "ledger", year: "1850", hint: "Period 3 Shift Log: Clara Bennett ran an extra midnight proof at the Ledger print shop." },
+    "4": { culprit: "apprentice", method: "wax", year: "1850", hint: "Period 4 Shift Log: Thomas Hale was seen near Dr. Harlow's desk with warm crimson wax." },
+    "5": { culprit: "courier", method: "wire", year: "1850", hint: "Period 5 Shift Log: Elias Shaw detoured past the Telegraph House before catching the midnight coach." }
+  };
+
+  function showTab(id, btn) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  function updatePeriodDispatch() {
+    const p = document.getElementById("periodSel").value;
+    document.getElementById("periodDispatch").innerHTML =
+      "<strong>Period " + p + " Digital Shift Log:</strong> " + ANSWERS[p].hint;
+  }
+  updatePeriodDispatch();
+
+  function checkAccusation() {
+    const p = document.getElementById("periodSel").value;
+    const c = document.getElementById("culpritSel").value;
+    const m = document.getElementById("methodSel").value;
+    const y = document.getElementById("yearInput").value.trim();
+    const target = ANSWERS[p];
+    const fb = document.getElementById("questFeedback");
+    fb.style.display = "block";
+
+    let score = 0;
+    if (c === target.culprit) score++;
+    if (m === target.method) score++;
+    if (y === target.year) score++;
+
+    if (score === 3) {
+      fb.className = "feedback ok";
+      fb.innerHTML = "<strong>CASE SOLVED — EXONERATED!</strong> You cleared your names before the Sheriff returned! Your portal is open, and your <strong>Field Assignments Key Code</strong> is: <strong>GAGE-1850</strong>";
+    } else if (score === 2) {
+      fb.className = "feedback err";
+      fb.innerHTML = "<strong>VERY CLOSE! (2 of 3 correct):</strong> Double-check your Period " + p + " Shift Log and the key crisis year (1850) on the timeline.";
+    } else {
+      fb.className = "feedback err";
+      fb.innerHTML = "<strong>OFF TRACK (" + score + " of 3 correct):</strong> Re-read Artifact 2 (Telegraph Slip), Artifact 1 (Wax Seal), and your Period " + p + " Shift Log.";
+    }
+  }
+
+  function unlockFields() {
+    const val = document.getElementById("keyInput").value.trim().toUpperCase();
+    const fb = document.getElementById("keyFeedback");
+    fb.style.display = "block";
+    if (val === "GAGE-1850") {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("unlockedGames").style.display = "block";
+      document.getElementById("fields-nav").classList.remove("locked");
+      document.getElementById("fields-nav").textContent = "3. Field Assignments";
+    } else {
+      fb.className = "feedback err";
+      fb.textContent = "That key code didn't match. Solve The Quest on Tab 1 first to earn your Exoneration Key Code!";
+    }
+  }
+
+  let secs = 45 * 60;
+  setInterval(() => {
+    if (secs > 0) secs--;
+    const m = String(Math.floor(secs / 60)).padStart(2, "0");
+    const s = String(secs % 60).padStart(2, "0");
+    document.getElementById("timer").textContent = m + ":" + s;
+  }, 1000);
+</script>
+</body>
+</html>
