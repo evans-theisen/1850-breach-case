@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 1850 Breach — Dr. Harlow's Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:wght@600;700&family=Special+Elite&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --walnut: #140c06;
+      --walnut-mid: #2b1a0e;
+      --teal: #153438;
+      --copper: #b87344;
+      --gold: #d4b064;
+      --parchment: #f4e6ca;
+      --parchment-dark: #e2cca0;
+      --crimson: #7d1a1a;
+      --ink: #1f140c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(rgba(20,12,6,0.82), rgba(20,12,6,0.88)),
+        url("dr-harlows-desk.png") center/cover fixed no-repeat,
+        var(--walnut);
+      color: var(--parchment);
+      font-family: "IM Fell English", Georgia, serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(180deg, rgba(20,12,6,0.96), rgba(43,26,14,0.92));
+      border-bottom: 3px double var(--gold);
+      padding: 16px 20px 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .kicker {
+      font-family: "Special Elite", monospace;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      color: var(--parchment);
+      font-size: 1.65rem;
+      margin: 6px 0 10px;
+      text-align: center;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 0.92rem;
+      background: var(--walnut-mid);
+      color: var(--parchment);
+      border: 1px solid var(--copper);
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--teal);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .timer-pill {
+      font-family: "Special Elite", monospace;
+      background: var(--crimson);
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+    main {
+      max-width: 1020px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--parchment);
+      color: var(--ink);
+      border: 3px double var(--copper);
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .card h2 {
+      font-family: "Cinzel Decorative", Georgia, serif;
+      color: var(--teal);
+      border-bottom: 2px solid var(--copper);
+      padding-bottom: 6px;
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+    .card h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+    .suspect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .suspect-box {
+      background: #efe0bf;
+      border: 1px solid var(--copper);
+      border-left: 5px solid var(--teal);
+      padding: 14px 16px;
+      border-radius: 4px;
+      font-size: 0.96rem;
+    }
+    .suspect-box strong.name {
+      color: var(--crimson);
+      font-size: 1.1rem;
+      display: block;
+    }
+    .suspect-role {
+      font-family: "Special Elite", monospace;
+      font-size: 0.78rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin: 2px 0 8px;
+      border-bottom: 1px dashed var(--copper);
+      padding-bottom: 4px;
+    }
+    .suspect-box p { margin: 5px 0; }
+    .suspect-box em.clue {
+      display: block;
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: #f7ebd2;
+      border-left: 3px solid var(--crimson);
+      font-size: 0.92rem;
+    }
+    label {
+      display: block;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      margin: 12px 0 4px;
+      color: var(--teal);
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: "IM Fell English", Georgia, serif;
+      font-size: 1rem;
+      background: #fbf4e4;
+      border: 1px solid var(--copper);
+      border-radius: 4px;
+      color: var(--ink);
+    }
+    .dispatch-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #153438;
+      color: var(--parchment);
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      font-size: 1.02rem;
+    }
+    .btn-primary {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px 18px;
+      background: var(--crimson);
+      color: #fff;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .result-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 4px;
+      font-weight: bold;
+      display: none;
+    }
+    .result-pass {
+      background: #dff0d8;
+      border: 2px solid #2b662b;
+      color: #1c4a1c;
+    }
+    .result-fail {
+      background: #f8d7da;
+      border: 2px solid var(--crimson);
+      color: var(--crimson);
+    }
+    .timeline-item {
+      border-left: 3px solid var(--copper);
+      padding: 4px 0 10px 14px;
+      margin-left: 6px;
+    }
+    .timeline-year {
+      font-family: "Special Elite", monospace;
+      color: var(--crimson);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">Boston, November 1850 &bull; Time-Traveler Emergency Dispatch</div>
+    <h1>The 1850 Breach: Dr. Harlow’s Office</h1>
+    <div class="nav-bar">
+      <button class="nav-btn active" onclick="showTab('quest', this)">1. The Quest</button>
+      <button class="nav-btn" onclick="showTab('learning', this)">2. Learning &amp; Timeline</button>
+      <button class="nav-btn" onclick="showTab('fields', this)">3. Field Assignments</button>
+      <span class="timer-pill" id="timerDisplay">SHERIFF RETURNS: 45:00</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: THE QUEST -->
+    <section id="quest" class="panel active">
+      <div class="card">
+        <h2>Clear Your Names Before the Sheriff Arrives</h2>
+        <p>A sudden portal dropped your team straight into <strong>Dr. John M. Harlow’s 1850 office</strong>. Confidential notes about <strong>Phineas P. Gage</strong> were leaked to <em>Dr. Sizer</em> and the <em>Boston Medical Ledger</em>—and the Sheriff suspects <strong>your group</strong>. Examine your <strong>7 physical artifacts</strong> (especially the map, daguerreotype clock, telegraph slip, and ink-blotted note) and map out the <strong>Who, What, When, Where, Why, and How</strong> using the Suspect Dossiers below.</p>
+      </div>
+
+      <div class="card">
+        <h2>Suspect Dossiers — Investigate the 5 W’s &amp; H</h2>
+        <p style="margin-top:0;">Compare each suspect’s <strong>route, motive, alibi, and tool</strong> against your physical artifacts and your class period’s Digital Shift Log.</p>
+        <div class="suspect-grid">
+          <div class="suspect-box">
+            <strong class="name">Arthur Vance</strong>
+            <div class="suspect-role">Telegraph Clerk &bull; Boston Telegraph House</div>
+            <p><strong>Where (Route):</strong> Claims he locked the Telegraph House two blocks east of Dr. Harlow’s office at 11:00 PM sharp.</p>
+            <p><strong>Motive:</strong> Deep in debt; rumors say a rival Boston newspaper offered 20 silver dollars for an exclusive scoop on Gage’s brain injury.</p>
+            <p><strong>Alibi Gap:</strong> The night watchman swears a lantern flickered behind the Telegraph House shutters until nearly midnight.</p>
+            <em class="clue">Physical Artifact Tie-In: Check the <strong>Telegraph Dispatch</strong> and <strong>Map</strong>—who could tap a secret wire after hours?</em>
+          </div>
+
+          <div class="suspect-box">
+            <strong class="name">Dr. Silas Thorne</strong>
+            <div class="suspect-role">Rival Phrenologist &bull; Beacon Hill</div>
+            <p><strong>Where (Route):</strong> Visited Dr. Harlow’s office late Tuesday evening to debate Phineas Gage’s skull measurements and left in a hurry.</p>
+            <p><strong>Motive:</strong> Fierce professional jealousy—Dr. Harlow’s report would discredit Thorne’s phrenology lecture scheduled for Friday.</p>
+            <p><strong>Alibi Gap:</strong> Claims he walked straight home, yet left his brass pocket-compass smudge and a fresh red wax drip near the study door.</p>
+            <em class="clue">Physical Artifact Tie-In: Check the <strong>Sealed Letter</strong> and <strong>Daguerreotype Clock (11:30 PM)</strong>—who had reason to break and re-stamp the seal?</em>
+          </div>
+
+          <div class="suspect-box">
+            <strong class="name">Clara Bennett</strong>
+            <div class="suspect-role">Ledger Typesetter &bull; Boston Medical Ledger</div>
+            <p><strong>Where (Route):</strong> Works three blocks south at the <em>Ledger</em> print shop, setting metal type for the Wednesday morning edition.</p>
+            <p><strong>Motive:</strong> Pressured by the editor to beat every other Boston paper with sensational medical news—no matter the cost.</p>
+            <p><strong>Alibi Gap:</strong> Swears the presses stopped at 10:30 PM, yet wet printer’s ink was found blotted onto a stray corner of Gage’s draft notes.</p>
+            <em class="clue">Physical Artifact Tie-In: Check the <strong>Ledger Proof</strong> and <strong>Ink-Blotted Note</strong>—who could swap an altered proof sheet overnight?</em>
+          </div>
+
+          <div class="suspect-box">
+            <strong class="name">Thomas Hale</strong>
+            <div class="suspect-role">Office Apprentice &bull; Dr. Harlow’s Study</div>
+            <p><strong>Where (Route):</strong> Responsible for locking Dr. Harlow’s desk, banking the coal fire, and sorting the outbound mail tray before 11:30 PM.</p>
+            <p><strong>Motive:</strong> Embittered after Dr. Harlow refused to let him sign his name to the medical sketches he helped copy for months.</p>
+            <p><strong>Alibi Gap:</strong> Says he was asleep in the upstairs loft, but his soot-stained boots were seen right outside the study window at 11:30 PM.</p>
+            <em class="clue">Physical Artifact Tie-In: Check the <strong>Map</strong>, <strong>Wax Seal</strong>, and <strong>Daguerreotype</strong>—who had unsupervised keys to the office?</em>
+          </div>
+
+          <div class="suspect-box">
+            <strong class="name">Elias Shaw</strong>
+            <div class="suspect-role">Stagecoach Courier &bull; Cavendish–Boston Line</div>
+            <p><strong>Where (Route):</strong> Drives the midnight mail pouch from the depot past both the Telegraph House and the north edge of Harlow’s street.</p>
+            <p><strong>Motive:</strong> Paid a secret bonus by out-of-town curiosity seekers eager to buy authenticated Gage papers before they hit Boston.</p>
+            <p><strong>Alibi Gap:</strong> His stagecoach log shows an unexplained 20-minute stop between 11:15 PM and 11:35 PM—right next to the Telegraph House.</p>
+            <em class="clue">Physical Artifact Tie-In: Trace his path on the <strong>Map</strong> and match the time to the <strong>11:30 PM Daguerreotype Clock</strong>.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Submit Your Final Accusation (Case Terminal)</h2>
+        <label for="teamName">Team Name</label>
+        <input type="text" id="teamName" placeholder="e.g., Cavendish Detectives" />
+
+        <label for="periodSel">Your Class Period</label>
+        <select id="periodSel" onchange="updatePeriodDispatch()">
+          <option value="1">Period 1</option>
+          <option value="2">Period 2</option>
+          <option value="3">Period 3</option>
+          <option value="4">Period 4</option>
+          <option value="5">Period 5</option>
+        </select>
+
+        <div class="dispatch-box" id="periodDispatch"></div>
+
+        <label for="culpritSel">1. Real Culprit (WHO)</label>
+        <select id="culpritSel">
+          <option value="">-- Choose Suspect --</option>
+          <option value="clerk">Arthur Vance (Telegraph Clerk)</option>
+          <option value="rival">Dr. Silas Thorne (Rival Phrenologist)</option>
+          <option value="printer">Clara Bennett (Ledger Typesetter)</option>
+          <option value="apprentice">Thomas Hale (Office Apprentice)</option>
+          <option value="courier">Elias Shaw (Stagecoach Courier)</option>
+        </select>
+
+        <label for="methodSel">2. Leak Method (HOW)</label>
+        <select id="methodSel">
+          <option value="">-- Choose Method --</option>
+          <option value="wax">Broken &amp; Re-stamped Wax Seal</option>
+          <option value="wire">Midnight Telegraph Dispatch</option>
+          <option value="ledger">Altered Medical Ledger Proof</option>
+        </select>
+
+        <label for="timeSel">3. Day &amp; Time of the Crime (WHEN)</label>
+        <select id="timeSel">
+          <option value="">-- Choose Day &amp; Time --</option>
+          <option value="mon_9pm">Monday Night, 9:00 PM</option>
+          <option value="tue_1130pm">Tuesday Night, 11:30 PM</option>
+          <option value="wed_6am">Wednesday Morning, 6:00 AM</option>
+          <option value="fri_noon">Friday Afternoon, 12:00 PM</option>
+        </select>
+
+        <button class="btn-primary" onclick="checkAccusation()">LOCK IN ACCUSATION &amp; VERIFY</button>
+        <div id="resultBox" class="result-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEARNING & TIMELINE -->
+    <section id="learning" class="panel">
+      <div class="card">
+        <h2>Three 60-Second Clue Dossiers</h2>
+        <h3>Dossier 1 — The 1848 Blast (Cavendish, Vermont)</h3>
+        <p>On September 13, 1848, Phineas P. Gage was tamping blasting powder for the Rutland &amp; Burlington Railroad when a spark drove a 3-foot-7-inch iron rod through his left cheek and out the top of his skull, damaging his frontal lobe.</p>
+        <h3>Dossier 2 — 1850 Forensics</h3>
+        <p>In 1850, investigators had no DNA testing and no fingerprint databases (fingerprinting wasn’t used in criminal cases until 1892). Detectives relied on shift logs, wax seals, ink blots, telegraph timestamps, and witness accounts.</p>
+        <h3>Dossier 3 — Phrenology &amp; Dr. Sizer</h3>
+        <p>19th-century phrenologists like Dr. Nelson Sizer argued the brain was divided into separate regions (“Localizers”), while others argued the brain worked as one unit (“Whole Brainers”). Gage’s case became the center of that debate.</p>
+      </div>
+
+      <div class="card">
+        <h2>Timeline (1825–1925)</h2>
+        <div class="timeline-item"><span class="timeline-year">1825</span> — Phineas P. Gage is born in New Hampshire.</div>
+        <div class="timeline-item"><span class="timeline-year">1848</span> — Railroad tamping-iron blast injures Gage’s frontal lobe in Cavendish, VT.</div>
+        <div class="timeline-item"><span class="timeline-year">1850</span> — Dr. Harlow’s confidential Gage notes are leaked in Boston (The 1850 Breach).</div>
+        <div class="timeline-item"><span class="timeline-year">1860</span> — Phineas Gage dies in San Francisco, California.</div>
+        <div class="timeline-item"><span class="timeline-year">1868</span> — Dr. Harlow publishes his famous follow-up report on Gage’s personality changes.</div>
+        <div class="timeline-item"><span class="timeline-year">1892</span> — First criminal conviction using fingerprint evidence (42 years after 1850).</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FIELD ASSIGNMENTS (UNLOCKED FOR STUDENTS) -->
+    <section id="fields" class="panel">
+      <div class="card">
+        <h2>Field Assignments (Unlocked)</h2>
+        <p>Complete either extension mission after submitting your team’s accusation on Tab 1.</p>
+        <div class="suspect-box" style="margin-bottom:14px;">
+          <strong class="name">Act I — The Iron Road Foreman</strong>
+          <div class="suspect-role">Rutland &amp; Burlington Railroad &bull; Cavendish, VT</div>
+          <p>Inspect the railroad bed, track safety procedures, and describe three ways blasting crews in 1848 could prevent an accidental spark.</p>
+        </div>
+        <div class="suspect-box">
+          <strong class="name">Act II — The Overland Courier</strong>
+          <div class="suspect-role">Cavendish &rarr; Boston &rarr; California</div>
+          <p>
