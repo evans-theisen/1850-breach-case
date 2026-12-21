@@ -23,7 +23,7 @@
     body {
       margin: 0;
       background:
-        linear-gradient(rgba(20,12,6,0.82), rgba(20,12,6,0.88)),
+        linear-gradient(rgba(20,12,6,0.78), rgba(20,12,6,0.86)),
         url("dr-harlows-desk.png") center/cover fixed no-repeat,
         var(--walnut);
       color: var(--parchment);
@@ -32,9 +32,11 @@
       min-height: 100vh;
     }
     header {
-      background: linear-gradient(180deg, rgba(20,12,6,0.96), rgba(43,26,14,0.92));
+      background:
+        linear-gradient(rgba(20,12,6,0.35), rgba(20,12,6,0.65)),
+        url("dr-harlows-desk.png") center/cover no-repeat;
       border-bottom: 3px double var(--gold);
-      padding: 16px 20px 12px;
+      padding: 48px 20px 18px;
       text-align: center;
       position: sticky;
       top: 0;
@@ -43,16 +45,18 @@
     .kicker {
       font-family: "Special Elite", monospace;
       color: var(--gold);
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       letter-spacing: 2px;
       text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.9);
     }
     h1 {
       font-family: "Cinzel Decorative", Georgia, serif;
       color: var(--parchment);
-      font-size: 1.65rem;
-      margin: 6px 0 10px;
+      font-size: 1.85rem;
+      margin: 6px 0 14px;
       text-align: center;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.95);
     }
     .nav-bar {
       display: flex;
@@ -374,4 +378,88 @@
         <div class="suspect-box">
           <strong class="name">Act II — The Overland Courier</strong>
           <div class="suspect-role">Cavendish &rarr; Boston &rarr; California</div>
-          <p>
+          <p>Trace Phineas Gage’s journey from Vermont to Boston and eventually California, identifying two key sources historians used to verify his recovery.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Optional: Paste your deployed Apps Script /exec Web App URL between the quotes to sync to Google Sheets:
+    const GOOGLE_SHEET_URL = "";
+
+    const ANSWERS = {
+      "1": { culprit: "clerk",      method: "wire",   time: "tue_1130pm", hint: "Period 1 Shift Log: Only Arthur Vance was still inside the Telegraph House after 11:30 PM on Tuesday night." },
+      "2": { culprit: "rival",      method: "wax",    time: "tue_1130pm", hint: "Period 2 Shift Log: Dr. Silas Thorne asked to borrow crimson sealing wax right before the office closed Tuesday night at 11:30 PM." },
+      "3": { culprit: "printer",    method: "ledger", time: "tue_1130pm", hint: "Period 3 Shift Log: Clara Bennett ran an extra proof at the Ledger print shop Tuesday night at 11:30 PM." },
+      "4": { culprit: "apprentice", method: "wax",    time: "tue_1130pm", hint: "Period 4 Shift Log: Thomas Hale was seen near Dr. Harlow's desk with warm crimson wax Tuesday night at 11:30 PM." },
+      "5": { culprit: "courier",    method: "wire",   time: "tue_1130pm", hint: "Period 5 Shift Log: Elias Shaw detoured past the Telegraph House Tuesday night at 11:30 PM before catching the midnight coach." }
+    };
+
+    function showTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function updatePeriodDispatch() {
+      const p = document.getElementById("periodSel").value;
+      document.getElementById("periodDispatch").innerHTML =
+        "<strong>Period " + p + " Digital Shift Log:</strong> " + ANSWERS[p].hint;
+    }
+    updatePeriodDispatch();
+
+    let secondsLeft = 45 * 60;
+    setInterval(() => {
+      if (secondsLeft > 0) secondsLeft--;
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = "SHERIFF RETURNS: " + m + ":" + s;
+    }, 1000);
+
+    function checkAccusation() {
+      const team = (document.getElementById("teamName").value || "Unnamed Team").trim();
+      const period = document.getElementById("periodSel").value;
+      const culprit = document.getElementById("culpritSel").value;
+      const method = document.getElementById("methodSel").value;
+      const time = document.getElementById("timeSel").value;
+
+      const key = ANSWERS[period];
+      let score = 0;
+      if (culprit === key.culprit) score++;
+      if (method === key.method) score++;
+      if (time === key.time) score++;
+
+      const box = document.getElementById("resultBox");
+      box.style.display = "block";
+      const status = score === 3 ? "EXONERATED" : "TRY AGAIN";
+
+      if (score === 3) {
+        box.className = "result-box result-pass";
+        box.textContent = "EXONERATED (3/3)! Great work, " + team + "! Your names are cleared. Head to Tab 3 (Field Assignments) next.";
+      } else {
+        box.className = "result-box result-fail";
+        box.textContent = "Score: " + score + "/3 — Not quite yet, " + team + ". Re-check the Suspect Dossiers, your physical artifacts, and the Period " + period + " Digital Shift Log!";
+      }
+
+      if (GOOGLE_SHEET_URL) {
+        const payload = {
+          timestamp: new Date().toLocaleTimeString(),
+          period: period,
+          team: team,
+          score: score,
+          status: status,
+          timeLeft: document.getElementById("timerDisplay").textContent.replace("SHERIFF RETURNS: ", "")
+        };
+        fetch(GOOGLE_SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+    }
+  </script>
+</body>
+</html>
